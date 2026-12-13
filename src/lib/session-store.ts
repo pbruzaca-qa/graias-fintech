@@ -1,12 +1,12 @@
 import { Redis } from "@upstash/redis";
 import { SESSION_TTL_SECONDS } from "./session";
-import { GreiasSessionState } from "./types";
+import { GraiasSessionState } from "./types";
 
 interface SessionStorageAdapter {
-  get(sessionId: string): Promise<GreiasSessionState | null>;
+  get(sessionId: string): Promise<GraiasSessionState | null>;
   set(
     sessionId: string,
-    state: GreiasSessionState,
+    state: GraiasSessionState,
     ttlSeconds: number
   ): Promise<void>;
   delete(sessionId: string): Promise<void>;
@@ -19,7 +19,7 @@ interface SessionStorageAdapter {
 }
 
 interface InMemoryEntry {
-  state: GreiasSessionState;
+  state: GraiasSessionState;
   expiresAt: number;
 }
 
@@ -48,8 +48,8 @@ export class SessionLockTimeoutError extends Error {
 }
 
 const MAX_IN_MEMORY_SESSIONS = 1_000;
-const REDIS_KEY_PREFIX = "greias:session:";
-const REDIS_LOCK_PREFIX = "greias:lock:";
+const REDIS_KEY_PREFIX = "graias:session:";
+const REDIS_LOCK_PREFIX = "graias:lock:";
 const DISTRIBUTED_LOCK_TTL_MS = 5_000;
 const DISTRIBUTED_LOCK_WAIT_MS = 4_000;
 
@@ -62,23 +62,23 @@ end
 `;
 
 const globalForSessions = globalThis as unknown as {
-  __greiasSessionMap?: Map<string, InMemoryEntry>;
-  __greiasSessionLocks?: Map<string, Promise<void>>;
-  __greiasStorageAdapter?: SessionStorageAdapter;
+  __graiasSessionMap?: Map<string, InMemoryEntry>;
+  __graiasSessionLocks?: Map<string, Promise<void>>;
+  __graiasStorageAdapter?: SessionStorageAdapter;
 };
 
 function getSessionMap(): Map<string, InMemoryEntry> {
-  if (!globalForSessions.__greiasSessionMap) {
-    globalForSessions.__greiasSessionMap = new Map<string, InMemoryEntry>();
+  if (!globalForSessions.__graiasSessionMap) {
+    globalForSessions.__graiasSessionMap = new Map<string, InMemoryEntry>();
   }
-  return globalForSessions.__greiasSessionMap;
+  return globalForSessions.__graiasSessionMap;
 }
 
 function getSessionLocks(): Map<string, Promise<void>> {
-  if (!globalForSessions.__greiasSessionLocks) {
-    globalForSessions.__greiasSessionLocks = new Map<string, Promise<void>>();
+  if (!globalForSessions.__graiasSessionLocks) {
+    globalForSessions.__graiasSessionLocks = new Map<string, Promise<void>>();
   }
-  return globalForSessions.__greiasSessionLocks;
+  return globalForSessions.__graiasSessionLocks;
 }
 
 function sleep(ms: number): Promise<void> {
@@ -86,7 +86,7 @@ function sleep(ms: number): Promise<void> {
 }
 
 class InMemorySessionStorageAdapter implements SessionStorageAdapter {
-  async get(sessionId: string): Promise<GreiasSessionState | null> {
+  async get(sessionId: string): Promise<GraiasSessionState | null> {
     const map = getSessionMap();
     const entry = map.get(sessionId);
     if (!entry) return null;
@@ -105,7 +105,7 @@ class InMemorySessionStorageAdapter implements SessionStorageAdapter {
 
   async set(
     sessionId: string,
-    state: GreiasSessionState,
+    state: GraiasSessionState,
     ttlSeconds: number
   ): Promise<void> {
     const map = getSessionMap();
@@ -155,14 +155,14 @@ class UpstashSessionStorageAdapter implements SessionStorageAdapter {
     return `${REDIS_LOCK_PREFIX}${sessionId}`;
   }
 
-  async get(sessionId: string): Promise<GreiasSessionState | null> {
+  async get(sessionId: string): Promise<GraiasSessionState | null> {
     try {
-      const raw = await this.redis.get<GreiasSessionState | string>(
+      const raw = await this.redis.get<GraiasSessionState | string>(
         this.buildKey(sessionId)
       );
       if (!raw) return null;
       if (typeof raw === "string") {
-        return JSON.parse(raw) as GreiasSessionState;
+        return JSON.parse(raw) as GraiasSessionState;
       }
       return raw;
     } catch {
@@ -172,7 +172,7 @@ class UpstashSessionStorageAdapter implements SessionStorageAdapter {
 
   async set(
     sessionId: string,
-    state: GreiasSessionState,
+    state: GraiasSessionState,
     ttlSeconds: number
   ): Promise<void> {
     try {
@@ -240,24 +240,24 @@ export function getStorageBackendMode(): "redis" | "memory" {
 }
 
 function getStorageAdapter(): SessionStorageAdapter {
-  if (!globalForSessions.__greiasStorageAdapter) {
+  if (!globalForSessions.__graiasStorageAdapter) {
     const creds = resolveRedisCredentials();
-    globalForSessions.__greiasStorageAdapter = creds
+    globalForSessions.__graiasStorageAdapter = creds
       ? new UpstashSessionStorageAdapter(creds.url, creds.token)
       : new InMemorySessionStorageAdapter();
   }
-  return globalForSessions.__greiasStorageAdapter;
+  return globalForSessions.__graiasStorageAdapter;
 }
 
 export async function getSessionState(
   sessionId: string
-): Promise<GreiasSessionState | null> {
+): Promise<GraiasSessionState | null> {
   return getStorageAdapter().get(sessionId);
 }
 
 export async function setSessionState(
   sessionId: string,
-  state: GreiasSessionState
+  state: GraiasSessionState
 ): Promise<void> {
   await getStorageAdapter().set(sessionId, state, SESSION_TTL_SECONDS);
 }

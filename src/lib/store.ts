@@ -5,8 +5,8 @@ import {
   CardCredentialsPayload,
   ChaosConfig,
   DigitalAccount,
-  GreiasCard,
-  GreiasSessionState,
+  GraiasCard,
+  GraiasSessionState,
   LedgerEntry,
   PixKeyType,
   TransferLimitsSummary,
@@ -21,12 +21,12 @@ export const WIRE_FEE_CENTS = 250; // $2.50
 
 const DEFAULT_ACCOUNT_ID = "acc_perseu_b";
 
-function createSeedState(): GreiasSessionState {
+function createSeedState(): GraiasSessionState {
   const seedAccount: DigitalAccount = {
     id: DEFAULT_ACCOUNT_ID,
     fullName: "Perseu B.",
     cardHolderName: "PERSEU B.",
-    email: "perseu.b@greias.fintech.test",
+    email: "perseu.b@graias.fintech.test",
     documentId: "394.812.059-42",
     branchCode: "0001-9",
     accountNumber: "48210-7",
@@ -37,8 +37,8 @@ function createSeedState(): GreiasSessionState {
     isDefaultSeed: true,
   };
 
-  const seedCard: GreiasCard = {
-    id: "card_greias_4821",
+  const seedCard: GraiasCard = {
+    id: "card_graias_4821",
     accountId: DEFAULT_ACCOUNT_ID,
     holderName: "PERSEU B.",
     last4: "4821",
@@ -69,7 +69,7 @@ function createSeedState(): GreiasSessionState {
       amountCents: -108_000,
       balanceAfterCents: 1_292_000,
       recipientName: "Kinetic Sandbox",
-      recipientTarget: "kinetic@sandbox.greias.test",
+      recipientTarget: "kinetic@sandbox.graias.test",
       status: "COMPLETED",
       createdAt: "2026-02-09T11:15:00.000Z",
     },
@@ -112,12 +112,12 @@ function createSeedState(): GreiasSessionState {
   };
 }
 
-async function readOrSeedState(sessionId: string): Promise<GreiasSessionState> {
+async function readOrSeedState(sessionId: string): Promise<GraiasSessionState> {
   const existing = await getSessionState(sessionId);
   return existing ?? createSeedState();
 }
 
-function isIdempotencyActive(store: GreiasSessionState): boolean {
+function isIdempotencyActive(store: GraiasSessionState): boolean {
   return !(store.chaos.enabled && store.chaos.disableIdempotency);
 }
 
@@ -145,7 +145,7 @@ function computeDailyLimits(
   };
 }
 
-function buildSnapshot(store: GreiasSessionState): AccountSnapshot {
+function buildSnapshot(store: GraiasSessionState): AccountSnapshot {
   const account =
     store.accounts[store.activeAccountId] ?? store.accounts[DEFAULT_ACCOUNT_ID];
   const card = store.cardsByAccountId[account.id];
@@ -370,7 +370,7 @@ export async function createDigitalAccount(
       isDefaultSeed: false,
     };
 
-    const newCard: GreiasCard = {
+    const newCard: GraiasCard = {
       id: `card_${accountId}`,
       accountId,
       holderName: newAccount.cardHolderName,
