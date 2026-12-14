@@ -82,7 +82,7 @@ export function ConstellationBackdrop() {
         className="h-full w-full"
       >
         <defs>
-          <radialGradient id="greias-backdrop-star-glow" cx="50%" cy="50%" r="50%">
+          <radialGradient id="graias-backdrop-star-glow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#F2EFE9" stopOpacity="0.26" />
             <stop offset="50%" stopColor="#D8D4CC" stopOpacity="0.08" />
             <stop offset="100%" stopColor="#0A0A0A" stopOpacity="0" />
@@ -102,8 +102,8 @@ export function ConstellationBackdrop() {
 
         {/* Upper-right anchor stars in the sky above the hero card */}
         <g>
-          <circle cx="1135" cy="185" r="15" fill="url(#greias-backdrop-star-glow)" />
-          <circle cx="1215" cy="212" r="12" fill="url(#greias-backdrop-star-glow)" />
+          <circle cx="1135" cy="185" r="15" fill="url(#graias-backdrop-star-glow)" />
+          <circle cx="1215" cy="212" r="12" fill="url(#graias-backdrop-star-glow)" />
           <circle cx="1135" cy="185" r="2.2" fill="#F2EFE9" opacity="0.68" />
           <circle cx="1215" cy="212" r="1.75" fill="#D8D4CC" opacity="0.56" />
         </g>
@@ -209,8 +209,8 @@ export function ConstellationBackdrop() {
             strokeDasharray="10 8 3 9"
           />
 
-          <circle cx="659" cy="309" r="16" fill="url(#greias-backdrop-star-glow)" />
-          <circle cx="760" cy="556" r="15" fill="url(#greias-backdrop-star-glow)" />
+          <circle cx="659" cy="309" r="16" fill="url(#graias-backdrop-star-glow)" />
+          <circle cx="760" cy="556" r="15" fill="url(#graias-backdrop-star-glow)" />
 
           <circle cx="764" cy="132" r="1.5" fill="#D8D4CC" opacity="0.42" />
           <circle cx="710" cy="212" r="1.65" fill="#D8D4CC" opacity="0.46" />

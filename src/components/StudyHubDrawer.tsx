@@ -67,7 +67,7 @@ export function StudyHubDrawer() {
         <div className="flex items-start justify-between border-b border-graphite-700 px-6 py-4">
           <div>
             <p className="font-mono text-[10px] tracking-[0.24em] text-sage uppercase">
-              GRÉIAS LAB // STUDY HUB
+              GRAIAS FINTECH // STUDY HUB
             </p>
             <h2
               id="study-hub-title"

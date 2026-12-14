@@ -70,7 +70,7 @@ export default function () {
     const idempotencyKey = `k6_smoke_${__VU}_${__ITER}_${Date.now()}`;
     const payload = JSON.stringify({
       keyType: "EMAIL",
-      pixKey: "kinetic@sandbox.greias.test",
+      pixKey: "kinetic@sandbox.graias.test",
       recipientName: "Kinetic Sandbox Merchant",
       amountInput: "0.01",
       memo: "k6 smoke pix",

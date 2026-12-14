@@ -428,7 +428,7 @@ export function InstantTransfersPanel({
                   onChange={(e) => handlePixKeyChange(e.target.value)}
                   placeholder={
                     keyType === "EMAIL"
-                      ? "kinetic@sandbox.greias.test"
+                      ? "kinetic@sandbox.graias.test"
                       : keyType === "TAX_ID"
                         ? "987.654.321-10"
                         : "550e8400-e29b-41d4-a716-446655440000"
@@ -801,13 +801,13 @@ export function InstantTransfersPanel({
               onClick={() => {
                 handleSwitchRail("PIX");
                 setKeyType("EMAIL");
-                setPixKey("kinetic@sandbox.greias.test");
+                setPixKey("kinetic@sandbox.graias.test");
                 setRecipientName("Kinetic Sandbox Merchant");
               }}
               data-testid="quickfill-pix-email"
               className="w-full border border-graphite-700 bg-obsidian-950 px-3 py-2 text-left font-mono text-[11px] text-stone hover:border-graphite-600 hover:text-ivory"
             >
-              EMAIL: kinetic@sandbox.greias.test
+              EMAIL: kinetic@sandbox.graias.test
             </button>
             <button
               type="button"

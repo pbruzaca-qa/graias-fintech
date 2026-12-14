@@ -68,7 +68,7 @@ test.describe("Session Isolation — Independent Visitor Sandboxes", () => {
 
       // Visitor B creates a custom account
       await pageB.goto("/open-account");
-      await pageB.getByTestId("input-full-name").fill("Apollo Greias");
+      await pageB.getByTestId("input-full-name").fill("Apollo Graias");
       await pageB.getByTestId("input-email").fill("apollo.iso@fictional.test");
       await pageB.getByTestId("input-document-id").fill("98765432100");
       await pageB.getByTestId("input-initial-deposit").fill("8000.00");
@@ -77,7 +77,7 @@ test.describe("Session Isolation — Independent Visitor Sandboxes", () => {
 
       await expect(pageB).toHaveURL(/\/workspace$/);
       await expect(pageB.getByTestId("workspace-account-holder")).toHaveText(
-        "Apollo Greias"
+        "Apollo Graias"
       );
 
       // Visitor A enables HTTP 500 outage in Chaos Monkey
@@ -97,7 +97,7 @@ test.describe("Session Isolation — Independent Visitor Sandboxes", () => {
       // Visitor B remains unaffected by Visitor A's HTTP 500 Chaos outage
       await pageB.reload();
       await expect(pageB.getByTestId("workspace-account-holder")).toHaveText(
-        "Apollo Greias"
+        "Apollo Graias"
       );
       await expect(pageB.getByTestId("workspace-balance")).toHaveText(
         "$8,000.00"
@@ -119,7 +119,7 @@ test.describe("Session Isolation — Independent Visitor Sandboxes", () => {
 
       await pageB.reload();
       await expect(pageB.getByTestId("workspace-account-holder")).toHaveText(
-        "Apollo Greias"
+        "Apollo Graias"
       );
       await expect(pageB.getByTestId("workspace-balance")).toHaveText(
         "$8,000.00"
@@ -144,7 +144,7 @@ test.describe("Session Isolation — Independent Visitor Sandboxes", () => {
     }
   });
 
-  test("serializes concurrent transfers and identical Idempotency-Key within the same session (GRE-025)", async ({
+  test("serializes concurrent transfers and identical Idempotency-Key within the same session (GRA-025)", async ({
     page,
   }) => {
     const resetRes = await page.request.post("/api/reset", {
@@ -158,7 +158,7 @@ test.describe("Session Isolation — Independent Visitor Sandboxes", () => {
         headers: { "Idempotency-Key": "e2e_conc_tx_1" },
         data: {
           keyType: "EMAIL",
-          pixKey: "kinetic@sandbox.greias.test",
+          pixKey: "kinetic@sandbox.graias.test",
           recipientName: "Kinetic Sandbox Merchant",
           amountInput: "200.00",
           memo: "Concurrent Transfer 1",
@@ -168,7 +168,7 @@ test.describe("Session Isolation — Independent Visitor Sandboxes", () => {
         headers: { "Idempotency-Key": "e2e_conc_tx_2" },
         data: {
           keyType: "EMAIL",
-          pixKey: "kinetic@sandbox.greias.test",
+          pixKey: "kinetic@sandbox.graias.test",
           recipientName: "Kinetic Sandbox Merchant",
           amountInput: "300.00",
           memo: "Concurrent Transfer 2",
@@ -185,7 +185,7 @@ test.describe("Session Isolation — Independent Visitor Sandboxes", () => {
         headers: { "Idempotency-Key": "e2e_conc_idem_shared" },
         data: {
           keyType: "EMAIL",
-          pixKey: "kinetic@sandbox.greias.test",
+          pixKey: "kinetic@sandbox.graias.test",
           recipientName: "Kinetic Sandbox Merchant",
           amountInput: "150.00",
           memo: "Concurrent Idempotent Transfer",
@@ -195,7 +195,7 @@ test.describe("Session Isolation — Independent Visitor Sandboxes", () => {
         headers: { "Idempotency-Key": "e2e_conc_idem_shared" },
         data: {
           keyType: "EMAIL",
-          pixKey: "kinetic@sandbox.greias.test",
+          pixKey: "kinetic@sandbox.graias.test",
           recipientName: "Kinetic Sandbox Merchant",
           amountInput: "150.00",
           memo: "Concurrent Idempotent Transfer",

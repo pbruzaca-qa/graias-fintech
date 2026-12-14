@@ -19,7 +19,7 @@ async function resetChaosAndStore(request: APIRequestContext) {
   expect(resetRes.ok()).toBeTruthy();
 }
 
-test.describe("QA // Chaos Monkey — Fault Injection & BUG-GRE-002 Regression", () => {
+test.describe("QA // Chaos Monkey — Fault Injection & BUG-GRA-002 Regression", () => {
   test.beforeEach(async ({ page }) => {
     await resetChaosAndStore(page.request);
   });
@@ -48,7 +48,7 @@ test.describe("QA // Chaos Monkey — Fault Injection & BUG-GRE-002 Regression",
     await expect(chaosToggle).toBeFocused();
   });
 
-  test("preserves QA // Chaos Active indicator across /workspace reload during HTTP 500 outage (BUG-GRE-002)", async ({
+  test("preserves QA // Chaos Active indicator across /workspace reload during HTTP 500 outage (BUG-GRA-002)", async ({
     page,
   }) => {
     await page.goto("/workspace");

@@ -1,7 +1,7 @@
 import React from "react";
 import { EyeLogo } from "./EyeLogo";
 
-interface GreiasCardVisualProps {
+interface GraiasCardVisualProps {
   holderName?: string;
   last4?: string;
   validThru?: string;
@@ -46,7 +46,7 @@ const CARD_FIELD_STARS: Array<{
   { cx: 294, cy: 192, r: 0.65, fill: "#8E8B85", opacity: 0.38 },
 ];
 
-export function GreiasCardVisual({
+export function GraiasCardVisual({
   holderName = "PERSEU B.",
   last4 = "4821",
   validThru = "08/30",
@@ -55,7 +55,7 @@ export function GreiasCardVisual({
   revealedPan = null,
   revealedCvv = null,
   showCvvSlot = false,
-}: GreiasCardVisualProps) {
+}: GraiasCardVisualProps) {
   const isHero = variant === "hero";
 
   return (
@@ -78,8 +78,8 @@ export function GreiasCardVisual({
       )}
 
       <div
-        data-testid="greias-card-visual"
-        className={`relative overflow-hidden rounded-xl border border-silver/30 greias-brushed-metal shadow-[0_28px_70px_rgba(0,0,0,0.9)] transition-transform duration-500 ${
+        data-testid="graias-card-visual"
+        className={`relative overflow-hidden rounded-xl border border-silver/30 graias-brushed-metal shadow-[0_28px_70px_rgba(0,0,0,0.9)] transition-transform duration-500 ${
           isHero
             ? "aspect-[1.586/1] w-full max-w-[450px] p-6 sm:p-7 lg:-rotate-[4deg]"
             : "aspect-[1.586/1] w-full max-w-[380px] p-5 sm:p-6"
@@ -132,12 +132,12 @@ export function GreiasCardVisual({
           className="pointer-events-none absolute right-2 top-4 h-[82%] w-[56%] opacity-80"
         >
           <defs>
-            <radialGradient id="greias-card-star-metal" cx="35%" cy="32%" r="68%">
+            <radialGradient id="graias-card-star-metal" cx="35%" cy="32%" r="68%">
               <stop offset="0%" stopColor="#F2EFE9" />
               <stop offset="55%" stopColor="#D8D4CC" />
               <stop offset="100%" stopColor="#73706A" />
             </radialGradient>
-            <radialGradient id="greias-card-star-halo" cx="50%" cy="50%" r="50%">
+            <radialGradient id="graias-card-star-halo" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor="#F2EFE9" stopOpacity="0.24" />
               <stop offset="55%" stopColor="#D8D4CC" stopOpacity="0.07" />
               <stop offset="100%" stopColor="#8E8B85" stopOpacity="0" />
@@ -242,22 +242,22 @@ export function GreiasCardVisual({
             strokeDasharray="3 3.5"
           />
 
-          <circle cx="107" cy="58" r="5" fill="url(#greias-card-star-halo)" />
-          <circle cx="131" cy="117" r="4.5" fill="url(#greias-card-star-halo)" />
+          <circle cx="107" cy="58" r="5" fill="url(#graias-card-star-halo)" />
+          <circle cx="131" cy="117" r="4.5" fill="url(#graias-card-star-halo)" />
 
-          <circle cx="132" cy="16" r="1.15" fill="url(#greias-card-star-metal)" />
-          <circle cx="119" cy="35" r="1.25" fill="url(#greias-card-star-metal)" />
-          <circle cx="107" cy="58" r="2.0" fill="url(#greias-card-star-metal)" />
+          <circle cx="132" cy="16" r="1.15" fill="url(#graias-card-star-metal)" />
+          <circle cx="119" cy="35" r="1.25" fill="url(#graias-card-star-metal)" />
+          <circle cx="107" cy="58" r="2.0" fill="url(#graias-card-star-metal)" />
           <circle cx="122" cy="59" r="1.1" fill="#D8D4CC" />
           <circle cx="150" cy="57" r="1.05" fill="#A6A29A" />
-          <circle cx="90" cy="74" r="1.3" fill="url(#greias-card-star-metal)" />
-          <circle cx="67" cy="72" r="1.15" fill="url(#greias-card-star-metal)" />
+          <circle cx="90" cy="74" r="1.3" fill="url(#graias-card-star-metal)" />
+          <circle cx="67" cy="72" r="1.15" fill="url(#graias-card-star-metal)" />
           <circle cx="72" cy="58" r="1.05" fill="#A6A29A" />
           <circle cx="126" cy="89" r="1.1" fill="#D8D4CC" />
-          <circle cx="131" cy="117" r="1.85" fill="url(#greias-card-star-metal)" />
-          <circle cx="77" cy="125" r="1.4" fill="url(#greias-card-star-metal)" />
-          <circle cx="74" cy="151" r="1.2" fill="url(#greias-card-star-metal)" />
-          <circle cx="81" cy="168" r="1.35" fill="url(#greias-card-star-metal)" />
+          <circle cx="131" cy="117" r="1.85" fill="url(#graias-card-star-metal)" />
+          <circle cx="77" cy="125" r="1.4" fill="url(#graias-card-star-metal)" />
+          <circle cx="74" cy="151" r="1.2" fill="url(#graias-card-star-metal)" />
+          <circle cx="81" cy="168" r="1.35" fill="url(#graias-card-star-metal)" />
         </svg>
 
         <div className="relative z-10 flex h-full flex-col justify-between">
@@ -265,7 +265,7 @@ export function GreiasCardVisual({
             <div className="flex items-center gap-2.5">
               <EyeLogo className="h-6 w-6 sm:h-7 sm:w-7" />
               <span className="font-serif text-sm tracking-[0.3em] text-ivory sm:text-base">
-                GRÉIAS
+                GRAIAS
               </span>
             </div>
             <span className="font-mono text-[10px] tracking-[0.28em] text-stone uppercase">

@@ -18,8 +18,11 @@ export function SiteHeader() {
           className="flex items-center gap-3 rounded-sm py-1 text-ivory transition-opacity hover:opacity-90"
         >
           <EyeLogo className="h-7 w-7" />
-          <span className="font-serif text-base tracking-[0.28em] text-ivory sm:text-lg">
-            GRÉIAS
+          <span
+            translate="no"
+            className="notranslate font-serif text-base tracking-[0.28em] text-ivory sm:text-lg"
+          >
+            GRAIAS
           </span>
         </Link>
 

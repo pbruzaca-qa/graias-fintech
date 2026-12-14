@@ -17,7 +17,7 @@ export async function GET(request: Request) {
 
     return NextResponse.json(
       {
-        service: "greias-fintech-qa",
+        service: "graias-fintech",
         status: "ok",
         educationalEnvironment: true,
         activeAccountHolder: healthState.activeAccountHolder,

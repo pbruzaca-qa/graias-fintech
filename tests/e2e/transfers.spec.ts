@@ -28,7 +28,7 @@ test.describe("Instant Transfers — Pix & Wire Flows", () => {
     await page.getByTestId("select-pix-key-type").selectOption("EMAIL");
     await page
       .getByTestId("input-pix-key")
-      .fill("kinetic@sandbox.greias.test");
+      .fill("kinetic@sandbox.graias.test");
 
     await expect(page.getByTestId("input-pix-recipient")).toHaveValue(
       "Kinetic Sandbox Merchant"

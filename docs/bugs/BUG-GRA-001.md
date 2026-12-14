@@ -1,4 +1,4 @@
-# BUG-GRE-001 — `NotFoundError: removeChild` When Toggling Pix and Wire with Browser Translation Active
+# BUG-GRA-001 — `NotFoundError: removeChild` When Toggling Pix and Wire with Browser Translation Active
 
 - **Status:** `FIXED / VERIFIED`
 - **Severity:** High (unhandled runtime crash breaking the view)

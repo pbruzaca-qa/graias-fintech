@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import React from "react";
 
 export const runtime = "edge";
-export const alt = "GRÉIAS — Simulated Digital Bank for Fintech QA";
+export const alt = "GRAIAS — Simulated Digital Bank for Fintech QA";
 export const size = {
   width: 1200,
   height: 630,
@@ -126,7 +126,7 @@ export default function OpenGraphImage() {
                 marginLeft: 14,
               }}
             >
-              GRÉIAS
+              GRAIAS
             </span>
           </div>
 
@@ -306,7 +306,7 @@ export default function OpenGraphImage() {
                     marginLeft: 10,
                   }}
                 >
-                  GRÉIAS
+                  GRAIAS
                 </span>
               </div>
               <span

@@ -1,4 +1,4 @@
-# BUG-GRE-003 — Duplicated CVV Mask When Revealing and Hiding Card Credentials
+# BUG-GRA-003 — Duplicated CVV Mask When Revealing and Hiding Card Credentials
 
 - **Status:** `FIXED / VERIFIED`
 - **Severity:** Medium (visual defect / inconsistent display of sensitive fictional data)
@@ -6,7 +6,7 @@
 
 ## Environment
 - Route: `/workspace?module=card`
-- Module: `02 Smart Card Control` (`GreiasCardVisual`)
+- Module: `02 Smart Card Control` (`GraiasCardVisual`)
 
 ## Steps to Reproduce
 1. Navigate to `/workspace?module=card`.
@@ -23,7 +23,7 @@
 - When hiding credentials again, the card displayed 6 mask dots (`••••••`).
 
 ## Root Cause
-A static `•••` placeholder remained adjacent to the dynamic `{revealedCvv ?? "•••"}` expression inside the CVV slot of `src/components/GreiasCardVisual.tsx` during local Block 3 integration.
+A static `•••` placeholder remained adjacent to the dynamic `{revealedCvv ?? "•••"}` expression inside the CVV slot of `src/components/GraiasCardVisual.tsx` during local Block 3 integration.
 
 ## Fix & Verification
 - Removed the redundant static dots inside `data-testid="card-cvv-display"`, leaving only `{revealedCvv ?? "•••"}`.

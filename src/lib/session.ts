@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 
-export const SESSION_COOKIE_NAME = "greias_session";
-export const SESSION_INTERNAL_TOKEN_HEADER = "x-greias-session-token";
+export const SESSION_COOKIE_NAME = "graias_session";
+export const SESSION_INTERNAL_TOKEN_HEADER = "x-graias-session-token";
 export const SESSION_TTL_SECONDS = 60 * 60 * 24; // 24 hours
 
-const DEV_TEST_SANDBOX_SECRET = "greias-qa-sandbox-local-session-secret-v1";
+const DEV_TEST_SANDBOX_SECRET = "graias-qa-sandbox-local-session-secret-v1";
 const MIN_PRODUCTION_SECRET_LENGTH = 32;
 const UUID_V4_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -22,23 +22,23 @@ export class SessionConfigurationError extends Error {
 }
 
 export function getSessionSecret(): string {
-  const configured = process.env.GREIAS_SESSION_SECRET?.trim();
+  const configured = process.env.GRAIAS_SESSION_SECRET?.trim();
   const isProduction = process.env.NODE_ENV === "production";
 
   if (isProduction) {
     if (!configured) {
       throw new SessionConfigurationError(
-        "GREIAS_SESSION_SECRET is required when NODE_ENV=production."
+        "GRAIAS_SESSION_SECRET is required when NODE_ENV=production."
       );
     }
     if (configured.length < MIN_PRODUCTION_SECRET_LENGTH) {
       throw new SessionConfigurationError(
-        `GREIAS_SESSION_SECRET must be at least ${MIN_PRODUCTION_SECRET_LENGTH} characters in production.`
+        `GRAIAS_SESSION_SECRET must be at least ${MIN_PRODUCTION_SECRET_LENGTH} characters in production.`
       );
     }
     if (configured === DEV_TEST_SANDBOX_SECRET) {
       throw new SessionConfigurationError(
-        "GREIAS_SESSION_SECRET cannot use the local development fallback value in production."
+        "GRAIAS_SESSION_SECRET cannot use the local development fallback value in production."
       );
     }
     return configured;

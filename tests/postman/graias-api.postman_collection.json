@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "GREIAS Fintech QA - Automated API Suite",
+    "name": "Graias Fintech - Automated API Suite",
     "description": "Automated QA test suite covering all 13 REST endpoints, business rules in integer cents, edge cases, idempotency, security masking, statement filters, and Chaos Monkey drills.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
@@ -62,7 +62,7 @@
                   "});",
                   "const res = pm.response.json();",
                   "pm.test('Health payload is valid', function () {",
-                  " pm.expect(res.service).to.eql('greias-fintech-qa');",
+                  " pm.expect(res.service).to.eql('graias-fintech');",
                   " pm.expect(res.status).to.eql('ok');",
                   " pm.expect(res.educationalEnvironment).to.eql(true);",
                   " pm.expect(res.activeAccountHolder).to.eql('Perseu B.');",
@@ -437,7 +437,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n \"keyType\": \"EMAIL\",\n \"pixKey\": \"kinetic@sandbox.greias.test\",\n \"recipientName\": \"Kinetic Sandbox Merchant\",\n \"amountInput\": \"150.00\",\n \"memo\": \"CI Pix test\"\n}"
+              "raw": "{\n \"keyType\": \"EMAIL\",\n \"pixKey\": \"kinetic@sandbox.graias.test\",\n \"recipientName\": \"Kinetic Sandbox Merchant\",\n \"amountInput\": \"150.00\",\n \"memo\": \"CI Pix test\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/transfers/pix",
@@ -474,7 +474,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n \"keyType\": \"EMAIL\",\n \"pixKey\": \"kinetic@sandbox.greias.test\",\n \"recipientName\": \"Kinetic Sandbox Merchant\",\n \"amountInput\": \"150.00\",\n \"memo\": \"CI Pix test\"\n}"
+              "raw": "{\n \"keyType\": \"EMAIL\",\n \"pixKey\": \"kinetic@sandbox.graias.test\",\n \"recipientName\": \"Kinetic Sandbox Merchant\",\n \"amountInput\": \"150.00\",\n \"memo\": \"CI Pix test\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/transfers/pix",
@@ -508,7 +508,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n \"keyType\": \"EMAIL\",\n \"pixKey\": \"perseu.b@greias.fintech.test\",\n \"recipientName\": \"Perseu B.\",\n \"amountInput\": \"50.00\"\n}"
+              "raw": "{\n \"keyType\": \"EMAIL\",\n \"pixKey\": \"perseu.b@graias.fintech.test\",\n \"recipientName\": \"Perseu B.\",\n \"amountInput\": \"50.00\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/transfers/pix",
@@ -542,7 +542,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n \"keyType\": \"EMAIL\",\n \"pixKey\": \"kinetic@sandbox.greias.test\",\n \"recipientName\": \"Kinetic Sandbox Merchant\",\n \"amountInput\": \"5000.01\"\n}"
+              "raw": "{\n \"keyType\": \"EMAIL\",\n \"pixKey\": \"kinetic@sandbox.graias.test\",\n \"recipientName\": \"Kinetic Sandbox Merchant\",\n \"amountInput\": \"5000.01\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/transfers/pix",
@@ -1179,7 +1179,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n \"keyType\": \"EMAIL\",\n \"pixKey\": \"kinetic@sandbox.greias.test\",\n \"recipientName\": \"Kinetic Sandbox Merchant\",\n \"amountInput\": \"150.00\"\n}"
+              "raw": "{\n \"keyType\": \"EMAIL\",\n \"pixKey\": \"kinetic@sandbox.graias.test\",\n \"recipientName\": \"Kinetic Sandbox Merchant\",\n \"amountInput\": \"150.00\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/transfers/pix",
@@ -1282,7 +1282,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n \"keyType\": \"EMAIL\",\n \"pixKey\": \"kinetic@sandbox.greias.test\",\n \"recipientName\": \"Kinetic Sandbox Merchant\",\n \"amountInput\": \"4800.00\"\n}"
+              "raw": "{\n \"keyType\": \"EMAIL\",\n \"pixKey\": \"kinetic@sandbox.graias.test\",\n \"recipientName\": \"Kinetic Sandbox Merchant\",\n \"amountInput\": \"4800.00\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/transfers/pix",
@@ -1318,7 +1318,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n \"keyType\": \"EMAIL\",\n \"pixKey\": \"kinetic@sandbox.greias.test\",\n \"recipientName\": \"Kinetic Sandbox Merchant\",\n \"amountInput\": \"4800.00\"\n}"
+              "raw": "{\n \"keyType\": \"EMAIL\",\n \"pixKey\": \"kinetic@sandbox.graias.test\",\n \"recipientName\": \"Kinetic Sandbox Merchant\",\n \"amountInput\": \"4800.00\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/transfers/pix",
@@ -1352,7 +1352,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n \"keyType\": \"EMAIL\",\n \"pixKey\": \"kinetic@sandbox.greias.test\",\n \"recipientName\": \"Kinetic Sandbox Merchant\",\n \"amountInput\": \"500.00\"\n}"
+              "raw": "{\n \"keyType\": \"EMAIL\",\n \"pixKey\": \"kinetic@sandbox.graias.test\",\n \"recipientName\": \"Kinetic Sandbox Merchant\",\n \"amountInput\": \"500.00\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/transfers/pix",
@@ -1547,7 +1547,7 @@
           }
         },
         {
-          "name": "Verify GET /api/chaos Remains Healthy (BUG-GRE-002 Regression)",
+          "name": "Verify GET /api/chaos Remains Healthy (BUG-GRA-002 Regression)",
           "event": [
             {
               "listen": "test",

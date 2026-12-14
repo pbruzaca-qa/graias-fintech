@@ -1,4 +1,4 @@
-export function buildGreiasPostmanCollection(baseUrl = "http://localhost:3000") {
+export function buildGraiasPostmanCollection(baseUrl = "http://localhost:3000") {
   const makeUrl = (rawPath: string) => {
     const cleanPath = rawPath.replace(/^\//, "").split("?")[0];
     return {
@@ -10,9 +10,9 @@ export function buildGreiasPostmanCollection(baseUrl = "http://localhost:3000") 
 
   return {
     info: {
-      name: "GREIAS Fintech QA — Local REST API",
+      name: "Graias Fintech - Local REST API",
       description:
-        "Educational environment. All operations are fictional. Real REST endpoints from Gréias Fintech QA.",
+        "Educational environment. All operations are fictional. Real REST endpoints from Graias Fintech.",
       schema:
         "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     },
@@ -69,7 +69,7 @@ export function buildGreiasPostmanCollection(baseUrl = "http://localhost:3000") 
             raw: JSON.stringify(
               {
                 keyType: "EMAIL",
-                pixKey: "kinetic@sandbox.greias.test",
+                pixKey: "kinetic@sandbox.graias.test",
                 recipientName: "Kinetic Sandbox Merchant",
                 amountInput: "150.00",
                 memo: "Postman API test",

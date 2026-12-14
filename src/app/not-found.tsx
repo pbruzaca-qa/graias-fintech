@@ -17,7 +17,7 @@ export default function NotFoundPage() {
             </span>
           </div>
           <span className="font-mono text-[10px] tracking-[0.22em] text-ash uppercase">
-            GRÉIAS QA
+            GRAIAS QA
           </span>
         </div>
 

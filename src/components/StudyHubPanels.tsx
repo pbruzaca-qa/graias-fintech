@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useEnvironment } from "@/components/EnvironmentProvider";
-import { buildGreiasPostmanCollection } from "@/lib/postmanCollection";
+import { buildGraiasPostmanCollection } from "@/lib/postmanCollection";
 
 export type StudyHubSectionId =
   | "01"
@@ -26,7 +26,7 @@ interface StudyTrack {
   items: StudyTrackItem[];
 }
 
-const STUDY_TRACKS_STORAGE_KEY = "greias-lab-study-tracks-v1";
+const STUDY_TRACKS_STORAGE_KEY = "graias-fintech-study-tracks-v1";
 
 const STUDY_TRACKS: StudyTrack[] = [
   {
@@ -56,7 +56,7 @@ const STUDY_TRACKS: StudyTrack[] = [
         id: "t1-dom",
         title: "Accessibility & DOM resilience",
         detail:
-          "Navigate tabs and modals via keyboard (Tab / Esc) and test Pix / Wire switching with browser translation on (BUG-GRE-001).",
+          "Navigate tabs and modals via keyboard (Tab / Esc) and test Pix / Wire switching with browser translation on (BUG-GRA-001).",
       },
     ],
   },
@@ -75,7 +75,7 @@ const STUDY_TRACKS: StudyTrack[] = [
         id: "t2-security",
         title: "Audit PAN / CVV masking",
         detail:
-          "Inspect GET /api/account in DevTools Network to confirm full card numbers and CVV never leak before reveal (BUG-GRE-003).",
+          "Inspect GET /api/account in DevTools Network to confirm full card numbers and CVV never leak before reveal (BUG-GRA-003).",
       },
       {
         id: "t2-idempotency",
@@ -129,7 +129,7 @@ const STUDY_TRACKS: StudyTrack[] = [
       },
       {
         id: "t4-report",
-        title: "Portfolio bug report (BUG-GRE standard)",
+        title: "Portfolio bug report (BUG-GRA standard)",
         detail:
           "Document a discovered failure with reproduction steps, expected vs. actual behavior, Network evidence, and severity.",
       },
@@ -175,7 +175,7 @@ const QA_STORIES = [
       "Reject negative or > $100,000.00 opening deposits.",
       "Prevent duplicate creation via Idempotency-Key.",
     ],
-    tests: "GRE-002, GRE-003",
+    tests: "GRA-002, GRA-003",
   },
   {
     id: "STORY-02",
@@ -186,7 +186,7 @@ const QA_STORIES = [
       "Enforce $5,000/tx and $10,000/day limits; block self-transfers.",
       "Zero phantom debits on HTTP 500/504/429 outages.",
     ],
-    tests: "GRE-005 to GRE-008, GRE-014",
+    tests: "GRA-005 to GRA-008, GRA-014",
   },
   {
     id: "STORY-03",
@@ -197,7 +197,7 @@ const QA_STORIES = [
       "Frozen cards or over-limit purchases return 422 and log DECLINED in Statement.",
       "Pay Current Invoice debits checking balance atomically.",
     ],
-    tests: "GRE-009 to GRE-012",
+    tests: "GRA-009 to GRA-012",
   },
   {
     id: "STORY-04",
@@ -208,7 +208,7 @@ const QA_STORIES = [
       "Inspector modal closes with Esc and restores button focus.",
       "CSV & JSON exports match filtered table rows.",
     ],
-    tests: "GRE-013, GRE-015",
+    tests: "GRA-013, GRA-015",
   },
 ];
 
@@ -243,14 +243,14 @@ export function StudyHubPanelContent({
       typeof window !== "undefined"
         ? window.location.origin
         : "http://localhost:3000";
-    const collection = buildGreiasPostmanCollection(origin);
+    const collection = buildGraiasPostmanCollection(origin);
     const blob = new Blob([JSON.stringify(collection, null, 2)], {
       type: "application/json",
     });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "greias-fintech-qa.postman_collection.json";
+    a.download = "graias-fintech.postman_collection.json";
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -276,7 +276,7 @@ export function StudyHubPanelContent({
     return (
       <div key="hub-01" className="space-y-4 text-sm leading-relaxed text-stone">
         <p className="text-ivory">
-          <strong className="font-medium">Gréias — Fintech QA</strong> is a
+          <strong className="font-medium">Graias — Fintech QA</strong> is a
           simulated digital bank built for real-world manual, exploratory, API,
           and E2E QA practice.
         </p>
@@ -341,7 +341,7 @@ export function StudyHubPanelContent({
           <ul className="space-y-2 leading-relaxed">
             <li>
               <span className="text-ivory">Seed Account:</span> Perseu B. •
-              $12,500.00 • Pix `perseu.b@greias.fintech.test` • Tax ID
+              $12,500.00 • Pix `perseu.b@graias.fintech.test` • Tax ID
               `394.812.059-42`.
             </li>
             <li>
@@ -381,7 +381,7 @@ export function StudyHubPanelContent({
                 CURATED QA CURRICULUM
               </p>
               <p className="text-xs leading-relaxed text-stone">
-                Structured practice tracks mapped to real Gréias Fintech
+                Structured practice tracks mapped to real Graias Fintech
                 capabilities. Check items off as you test — progress stays
                 private in this browser.
               </p>
@@ -513,7 +513,7 @@ export function StudyHubPanelContent({
 
         <div className="space-y-2.5 border border-graphite-700 bg-obsidian-950 p-4 font-mono text-xs">
           <p className="text-[10px] tracking-[0.2em] text-sage uppercase">
-            CORE QA DRILLS (`GRE-001` TO `GRE-016`)
+            CORE QA DRILLS (`GRA-001` TO `GRA-016`)
           </p>
           <ul className="space-y-2">
             <li>
@@ -672,7 +672,7 @@ export function StudyHubPanelContent({
       sender: "Dino // Test Data & Ops",
       tag: "SEED DATA",
       tone: "text-stone",
-      text: "Use `kinetic@sandbox.greias.test` or `987.654.321-10` for quick Pix directory lookup, and `Reset environment` between test suites.",
+      text: "Use `kinetic@sandbox.graias.test` or `987.654.321-10` for quick Pix directory lookup, and `Reset environment` between test suites.",
     },
     {
       sender: "Ênio // Simulated Dev",

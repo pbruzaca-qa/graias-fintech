@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # Non-production ephemeral secret strictly for CI next-start verification
-      GREIAS_SESSION_SECRET: ci-ephemeral-session-secret-greias-qa-min-32-chars
+      GRAIAS_SESSION_SECRET: ci-ephemeral-session-secret-graias-qa-min-32-chars
 
     steps:
       - name: Checkout repository

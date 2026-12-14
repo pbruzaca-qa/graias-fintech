@@ -138,7 +138,7 @@ export function LiveStatementPanel() {
       entries: data.entries,
     };
     triggerDownload(
-      `greias-statement-${Date.now()}.json`,
+      `graias-statement-${Date.now()}.json`,
       JSON.stringify(payload, null, 2),
       "application/json"
     );
@@ -179,7 +179,7 @@ export function LiveStatementPanel() {
       ].join(",")
     );
     triggerDownload(
-      `greias-statement-${Date.now()}.csv`,
+      `graias-statement-${Date.now()}.csv`,
       [headers.join(","), ...rows].join("\n"),
       "text/csv;charset=utf-8"
     );

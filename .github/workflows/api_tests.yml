@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # Non-production ephemeral secret strictly for CI next-start verification
-      GREIAS_SESSION_SECRET: ci-ephemeral-session-secret-greias-qa-min-32-chars
+      GRAIAS_SESSION_SECRET: ci-ephemeral-session-secret-graias-qa-min-32-chars
 
     steps:
       - name: Checkout repository
@@ -40,7 +40,7 @@ jobs:
         id: newman
         run: |
           mkdir -p reports
-          rm -f /tmp/greias-health-ok
+          rm -f /tmp/graias-health-ok
           npx next start -p 3000 > reports/next-server.log 2>&1 &
           SERVER_PID=$!
           trap "kill $SERVER_PID 2>/dev/null || true" EXIT
@@ -48,7 +48,7 @@ jobs:
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:3000/api/health > /dev/null; then
               echo "Server ready"
-              touch /tmp/greias-health-ok
+              touch /tmp/graias-health-ok
               break
             fi
             sleep 1
@@ -56,8 +56,8 @@ jobs:
 
           curl -fsS http://127.0.0.1:3000/api/health
 
-          npx --yes newman@6 run tests/postman/greias-api.postman_collection.json \
-            -e tests/postman/greias-local.postman_environment.json \
+          npx --yes newman@6 run tests/postman/graias-api.postman_collection.json \
+            -e tests/postman/graias-local.postman_environment.json \
             --reporters cli,json,junit \
             --reporter-json-export reports/newman-results.json \
             --reporter-junit-export reports/newman-junit.xml
@@ -103,7 +103,7 @@ jobs:
             return `[${"█".repeat(filled)}${"░".repeat(Math.max(0, width - filled))}]`;
           };
 
-          const healthReady = fs.existsSync("/tmp/greias-health-ok");
+          const healthReady = fs.existsSync("/tmp/graias-health-ok");
           const healthStage =
             process.env.STEP_BUILD !== "success"
               ? "`SKIP`"
@@ -211,7 +211,7 @@ jobs:
           const lines = [
             `## API CI — Execution Summary · ${headerBadge}`,
             "",
-            `**Suite:** \`${escapeCell(data.collection?.info?.name || "GRÉIAS Fintech QA API")}\` · **Scope:** \`13 REST Routes\` · **Runner:** \`Newman 6\``,
+            `**Suite:** \`${escapeCell(data.collection?.info?.name || "GRAIAS Fintech QA API")}\` · **Scope:** \`13 REST Routes\` · **Runner:** \`Newman 6\``,
             "",
             "| Requests | Assertions Passed | Failures | Duration |",
             "| :---: | :---: | :---: | :---: |",
