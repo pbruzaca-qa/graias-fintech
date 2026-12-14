@@ -45,7 +45,9 @@ Pull Requests na `main` exigem branch atualizada e **4 checks obrigatórios** (`
 | **E2E em Navegador & Isolamento** | Playwright (Chromium) | **8 specs / 23 testes** (`workers: 1`): fluxos completos, `Esc`/foco, `BUG-GRA-002`/`003`, isolamento e concorrência (`GRA-025`) | [`.github/workflows/e2e_tests.yml`](./.github/workflows/e2e_tests.yml) (`playwright-e2e-reports`) |
 | **Performance & Carga** | Grafana k6 | `smoke.js` (`2` VUs) e `load.js` (`read_heavy_baseline`, `pix_write_concurrency`, burst de `20` VUs), SLA de `0%` de erros | [`.github/workflows/k6_tests.yml`](./.github/workflows/k6_tests.yml) (`k6-performance-reports`) |
 
-**Baseline Verificado na Vercel (`/`):** `19` requests · `281 kB` transferidos · Finish `1.51 s` · Lighthouse **Performance `100`**, **Accessibility `95`**, **Best Practices `100`**.
+**Baseline Verificado na Vercel (`/` — `v1.1.2`, Lighthouse `13.5.0`):**
+- **Desktop:** `19` requests · `323 KiB` transferidos · FCP `0.4 s` · LCP `0.5 s` · CLS `0.002` · Lighthouse **Performance `88`**, **Accessibility `100`**, **Best Practices `100`**.
+- **Mobile:** `20` requests · `327 KiB` transferidos · FCP `1.8 s` · LCP `2.5 s` · CLS `0` · Lighthouse **Performance `69`**, **Accessibility `100`**, **Best Practices `100`**.
 
 ---
 

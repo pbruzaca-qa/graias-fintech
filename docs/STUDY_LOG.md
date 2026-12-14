@@ -84,6 +84,7 @@ Incremental record of architectural decisions, exploratory bug hunting, and QA a
 ### Rebranding & Editorial Polish (`v1.1.2`)
 - Executed universal identity migration to **Graias Fintech** (`graias-fintech`) across application metadata, session cookies (`graias_session`), environment variables (`GRAIAS_SESSION_SECRET`), Redis key/lock prefixes (`graias:session:`, `graias:lock:`), traceable IDs (`GRA-001`–`GRA-025`, `BUG-GRA-001`–`BUG-GRA-003`), Postman collections, k6/Playwright suites, CI workflows, and documentation.
 - Streamlined `README.md` and `README.pt-BR.md` as executive entrypoints, added `## Trivia & Ecosystem Lore` to `docs/STUDY_LOG.md`, protected the `GRAIAS` header wordmark against browser auto-translation (`translate="no"` / `notranslate`), and positioned the technical `graias_session` notice cleanly above the footer frame (`SiteFooter.tsx`).
+- Re-audited live Vercel production (`/`, Lighthouse `13.5.0`) after `v1.1.2` deployment: **Accessibility `100`** and **Best Practices `100`** on both Desktop (`Performance 88`, `19` requests, `323 KiB`, FCP `0.4 s`, LCP `0.5 s`, CLS `0.002`, TBT `260 ms`) and Mobile (`Performance 69`, `20` requests, `327 KiB`, FCP `1.8 s`, LCP `2.5 s`, CLS `0`, TBT `1,850 ms`), resolving the earlier `95 → 100` accessibility refinement.
 
 ## Optional Future Refinements
 - Upgrade GitHub Actions `@v4` steps / Node 20 runtime when coordinating future workflow maintenance.
