@@ -13,7 +13,7 @@ test.describe("Live Statement — Filters, Inspector Modal & Exports", () => {
       headers: { "Idempotency-Key": "e2e_stmt_pix_01" },
       data: {
         keyType: "EMAIL",
-        pixKey: "kinetic@sandbox.greias.test",
+        pixKey: "kinetic@sandbox.graias.test",
         recipientName: "Kinetic Sandbox Merchant",
         amountInput: "120.00",
         memo: "Statement Audit Pix",
@@ -79,7 +79,7 @@ test.describe("Live Statement — Filters, Inspector Modal & Exports", () => {
       headers: { "Idempotency-Key": "e2e_stmt_inspect_01" },
       data: {
         keyType: "EMAIL",
-        pixKey: "kinetic@sandbox.greias.test",
+        pixKey: "kinetic@sandbox.graias.test",
         recipientName: "Kinetic Sandbox Merchant",
         amountInput: "75.00",
         memo: "Inspector Modal Audit",
@@ -123,7 +123,7 @@ test.describe("Live Statement — Filters, Inspector Modal & Exports", () => {
       csvBtn.click(),
     ]);
     expect(csvDownload.suggestedFilename()).toMatch(
-      /^greias-statement-\d+\.csv$/
+      /^graias-statement-\d+\.csv$/
     );
 
     const [jsonDownload] = await Promise.all([
@@ -131,7 +131,7 @@ test.describe("Live Statement — Filters, Inspector Modal & Exports", () => {
       jsonBtn.click(),
     ]);
     expect(jsonDownload.suggestedFilename()).toMatch(
-      /^greias-statement-\d+\.json$/
+      /^graias-statement-\d+\.json$/
     );
   });
 });

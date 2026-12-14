@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { Suspense } from "react";
 import { useEnvironment } from "@/components/EnvironmentProvider";
-import { GreiasCardVisual } from "@/components/GreiasCardVisual";
+import { GraiasCardVisual } from "@/components/GraiasCardVisual";
 import { InstantTransfersPanel } from "@/components/InstantTransfersPanel";
 import { LiveStatementPanel } from "@/components/LiveStatementPanel";
 import { SmartCardControlPanel } from "@/components/SmartCardControlPanel";
@@ -213,7 +213,7 @@ function WorkspaceContent() {
           <div className="space-y-4 lg:col-span-5">
             <div className="flex items-center justify-between">
               <h2 className="font-mono text-xs tracking-[0.22em] text-stone uppercase">
-                GREIAS CARD
+                GRAIAS CARD
               </h2>
               <span
                 className={`font-mono text-[11px] ${
@@ -224,7 +224,7 @@ function WorkspaceContent() {
               </span>
             </div>
 
-            <GreiasCardVisual
+            <GraiasCardVisual
               holderName={card.holderName}
               last4={card.last4}
               validThru={card.validThru}

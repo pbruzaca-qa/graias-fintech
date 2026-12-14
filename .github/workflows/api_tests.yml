@@ -211,7 +211,7 @@ jobs:
           const lines = [
             `## API CI — Execution Summary · ${headerBadge}`,
             "",
-            `**Suite:** \`${escapeCell(data.collection?.info?.name || "GRÉIAS Fintech QA API")}\` · **Scope:** \`13 REST Routes\` · **Runner:** \`Newman 6\``,
+            `**Suite:** \`${escapeCell(data.collection?.info?.name || "GRAIAS Fintech QA API")}\` · **Scope:** \`13 REST Routes\` · **Runner:** \`Newman 6\``,
             "",
             "| Requests | Assertions Passed | Failures | Duration |",
             "| :---: | :---: | :---: | :---: |",

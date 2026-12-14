@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useEnvironment } from "@/components/EnvironmentProvider";
-import { GreiasCardVisual } from "@/components/GreiasCardVisual";
+import { GraiasCardVisual } from "@/components/GraiasCardVisual";
 import {
   AccountSnapshot,
   ApiErrorPayload,
@@ -354,7 +354,7 @@ export function SmartCardControlPanel({
             </span>
           </div>
 
-          <GreiasCardVisual
+          <GraiasCardVisual
             holderName={card.holderName}
             last4={card.last4}
             validThru={card.validThru}

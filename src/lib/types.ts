@@ -15,7 +15,7 @@ export interface DigitalAccount {
   isDefaultSeed: boolean;
 }
 
-export interface GreiasCard {
+export interface GraiasCard {
   id: string;
   accountId: string;
   holderName: string;
@@ -82,7 +82,7 @@ export interface ChaosConfig {
 
 export interface AccountSnapshot {
   account: DigitalAccount;
-  card: GreiasCard;
+  card: GraiasCard;
   recentEntries: LedgerEntry[];
   limits: TransferLimitsSummary;
   chaos: ChaosConfig;
@@ -126,10 +126,10 @@ export interface ApiErrorPayload {
   };
 }
 
-export interface GreiasSessionState {
+export interface GraiasSessionState {
   activeAccountId: string;
   accounts: Record<string, DigitalAccount>;
-  cardsByAccountId: Record<string, GreiasCard>;
+  cardsByAccountId: Record<string, GraiasCard>;
   cardSecretsByAccountId: Record<string, CardSecretRecord>;
   ledgerByAccountId: Record<string, LedgerEntry[]>;
   idempotencyCache: Record<string, AccountSnapshot>;

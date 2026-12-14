@@ -289,7 +289,7 @@ export default function OpenAccountPage() {
               className="mt-1 h-4 w-4 accent-[#9CB4A3]"
             />
             <span className="text-sm text-stone">
-              I understand that Gréias is an educational fintech QA sandbox and
+              I understand that Graias is an educational fintech QA sandbox and
               all balances, card numbers, and operations are strictly fictional.
             </span>
           </label>

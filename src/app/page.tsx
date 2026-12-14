@@ -1,6 +1,6 @@
 import Link from "next/link";
 import React from "react";
-import { GreiasCardVisual } from "@/components/GreiasCardVisual";
+import { GraiasCardVisual } from "@/components/GraiasCardVisual";
 
 const PILLARS = [
   {
@@ -61,7 +61,7 @@ export default function LandingPage() {
                 data-testid="explore-card-cta"
                 className="inline-flex items-center border border-graphite-700 bg-obsidian-900/70 px-6 py-3 font-serif text-sm text-ivory transition-colors hover:border-graphite-600 hover:bg-charcoal-800"
               >
-                Explore Greias Card
+                Explore Graias Card
               </Link>
             </div>
 
@@ -75,7 +75,7 @@ export default function LandingPage() {
 
           <div className="relative flex items-center justify-center pb-8 lg:col-span-6 lg:justify-end lg:pr-14">
             <div className="w-full max-w-[450px]">
-              <GreiasCardVisual
+              <GraiasCardVisual
                 holderName="PERSEU B."
                 last4="4821"
                 validThru="08/30"

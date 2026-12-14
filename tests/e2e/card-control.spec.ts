@@ -15,7 +15,7 @@ test.describe("Smart Card Control — Credentials, Freeze, Limits & Purchases", 
     expect(resetResponse.ok()).toBeTruthy();
   });
 
-  test("reveals and hides PAN and CVV on demand without duplicating mask (BUG-GRE-003)", async ({
+  test("reveals and hides PAN and CVV on demand without duplicating mask (BUG-GRA-003)", async ({
     page,
   }) => {
     await page.goto("/workspace?module=card");

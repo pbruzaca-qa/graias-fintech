@@ -145,7 +145,7 @@ export function lookupSandboxPixRecipient(
   rawKey: string
 ): string | null {
   const normalized = rawKey.trim().toLowerCase();
-  if (keyType === "EMAIL" && normalized === "kinetic@sandbox.greias.test") {
+  if (keyType === "EMAIL" && normalized === "kinetic@sandbox.graias.test") {
     return "Kinetic Sandbox Merchant";
   }
   if (keyType === "TAX_ID" && rawKey.replace(/\D/g, "") === "98765432110") {

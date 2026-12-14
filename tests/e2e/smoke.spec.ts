@@ -16,10 +16,10 @@ test.describe("Smoke — Landing, Navigation & Environment Controls", () => {
 
     await page.goto("/");
 
-    await expect(page).toHaveTitle(/GRÉIAS/);
+    await expect(page).toHaveTitle(/Graias Fintech/);
 
     await expect(page.getByTestId("brand-home-link")).toBeVisible();
-    await expect(page.getByTestId("brand-home-link")).toContainText("GRÉIAS");
+    await expect(page.getByTestId("brand-home-link")).toContainText("GRAIAS");
     await expect(page.getByTestId("educational-notice")).toHaveText(
       "Educational environment. All operations are fictional."
     );
