@@ -1,4 +1,4 @@
-# Graias — QA Practice Playbook
+# Graias Fintech — QA Practice Playbook
 
 > Educational environment. All operations, accounts, and credentials are fictional.
 
@@ -77,7 +77,7 @@ Accessible across all routes (`/`, `/open-account`, `/workspace`, and `404`):
 13. **Chaos State Sync Across Reload (`BUG-GRA-002` regression)**: Enable `Force HTTP 500 Outage`, reload `/workspace`, and verify the `QA // Chaos Active` indicator remains active via `GET /api/chaos` even when `/api/account` fails.
 14. **Custom 404 & Navigation Resilience**: Visit an unknown path (e.g., `/non-existent-route`), verify the editorial `404` page (`"This route does not exist."`), `Return to Home →`, `Open Workspace`, and `SiteFooter` (`GitHub` link with `rel="noopener noreferrer"` and the technical `graias_session` notice).
 15. **Study Hub & Postman Collection Workflow**: Download the `.json` collection from `02 BUSINESS RULES`, import into Postman, exercise the 13 routes, and verify `03 STUDY TRACKS` progress persists in `localStorage` across reloads.
-16. **SEO, Open Graph & Performance Baseline**: Verify `/sitemap.xml`, `/robots.txt` (disallowing `/api/`), `/opengraph-image` (`1200×630` PNG), and compare Network/Lighthouse runs against the production baseline (`19` requests, `281 kB` transferred, Performance `100`, Accessibility `95`, Best Practices `100`).
+16. **SEO, Open Graph & Performance Baseline**: Verify `/sitemap.xml`, `/robots.txt` (disallowing `/api/`), `/opengraph-image` (`1200×630` PNG), and compare Network/Lighthouse runs against the `v1.1.2` production baseline (Lighthouse `13.5.0` — Desktop: `19` requests, `323 KiB` transferred, Performance `88`, Accessibility `100`, Best Practices `100`; Mobile: `20` requests, `327 KiB` transferred, Performance `69`, Accessibility `100`, Best Practices `100`).
 17. **Multi-Visitor Session Isolation**: Open two separate browser contexts (e.g., regular window + incognito window). In Visitor A, open a custom account, send a Pix transfer, and toggle `Force HTTP 500 Outage` or `Reset environment`; in Visitor B, verify that the account holder, balance, `Live Statement`, and healthy Chaos state remain completely unaffected. Also confirm `GET /api/health` without cookies returns the `Perseu B.` baseline.
 18. **Same-Session Concurrency & Production Secret Enforcement**: Fire two parallel Pix transfers and two parallel Pix requests with a shared `Idempotency-Key` within the same session (`GRA-025`), verifying zero lost updates and single debit; confirm `next start` (`NODE_ENV=production`) without `GRAIAS_SESSION_SECRET` fails closed with `HTTP 500 SESSION_CONFIGURATION_ERROR`.
 
