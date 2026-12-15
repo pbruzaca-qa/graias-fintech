@@ -1,12 +1,16 @@
-# Test Case Catalog — Graias Fintech
+# Graias Fintech — Test Case Catalog
 
-> Educational environment with strictly fictional operations.
-> Production (Vercel): `https://graias-fintech.vercel.app` (each visitor receives an isolated sandbox via the `graias_session` `HttpOnly` cookie backed by Upstash Redis with 24h TTL and distributed locking on Vercel, or an in-memory LRU/TTL fallback locally via `npm run dev` / `npm run start`, or `npm.cmd` on Windows PowerShell; `NODE_ENV=production` strictly requires `GRAIAS_SESSION_SECRET`).
-> Default baseline after `Reset environment`: **Perseu B.** (`$12,500.00`, Pix `perseu.b@graias.fintech.test`, Tax ID `394.812.059-42`, Card `•••• 4821` limit `$5,000.00` / current invoice `$1,240.00`).
+> **Simulation & Educational Notice:** All accounts, operations, and credentials are 100% fictional.
+> Production (Vercel): [`https://graias-fintech.vercel.app`](https://graias-fintech.vercel.app) — each visitor receives an isolated sandbox via the `graias_session` `HttpOnly` cookie backed by Upstash Redis (`24h` TTL + distributed locking on Vercel) or an in-memory LRU/TTL fallback locally (`npm run dev` / `npm run start`, or `npm.cmd` on Windows PowerShell). `NODE_ENV=production` strictly requires `GRAIAS_SESSION_SECRET`.
+> Default baseline after `Reset environment`: **Perseu B.** (`$12,500.00`, Pix `perseu.b@graias.fintech.test`, Tax ID `394.812.059-42`, Card `•••• 4821`, limit `$5,000.00` / current invoice `$1,240.00`).
+
+---
+
+## 1. Test Matrix (`GRA-001`–`GRA-025`)
 
 | ID | Module | Scenario | Precondition / Input | Expected Result (UI + API) |
 | --- | --- | --- | --- | --- |
-| `GRA-001` | Landing / Header / Footer | Institutional navigation, core pillars, and editorial footer | Access `/` | Heading `"Banking, stripped to pure precision."`, `SiteHeader` + `QaUtilityBar` (`QA // Study Hub`, `QA // Chaos Monkey`, `Reset environment`), card displaying `PERSEU B.` with Perseus constellation, 3 clickable pillars (`01`–`03`), and `SiteFooter` (`© 2026 Graias Fintech · All rights reserved` · `No single look is enough.` · `GitHub` + technical session notice) |
+| `GRA-001` | Landing / Header / Footer | Institutional navigation, core pillars, and editorial footer | Access `/` | Heading `"Banking, stripped to pure precision."`, `SiteHeader` + `QaUtilityBar` (`QA // Study Hub`, `QA // Chaos Monkey`, `Reset environment`), card displaying `PERSEU B.` with Perseu constellation, 3 clickable pillars (`01`–`03`), and `SiteFooter` (`© 2026 Graias Fintech · All rights reserved` · `No single look is enough.` · `GitHub` + technical session notice) |
 | `GRA-002` | Onboarding | Valid account opening (Happy Path) | `/open-account` with valid name, email, distinct 11-digit Tax ID, deposit `2500.00`, and accepted terms | `POST /api/accounts` returns `201 Created`; `/workspace` displays the new holder and `$2,500.00` balance |
 | `GRA-003` | Onboarding | Repeated-digit Tax ID (`111.111.111-11`) | Enable `Bypass Client Validation` in Chaos Monkey and submit `111.111.111-11` | `POST /api/accounts` returns `422 Unprocessable Entity` with field error details on `documentId` |
 | `GRA-004` | Reset | Deterministic environment reset | After creating another account or executing transfers, click `Reset environment` | `POST /api/reset` returns `200 OK`; holder restores to `Perseu B.` and balance to `$12,500.00` |
@@ -34,8 +38,8 @@
 
 ---
 
-## Automated Regression & Load Coverage Mapping
+## 2. Automated Regression & Load Coverage Mapping
 
-- **API Contract Suite (`tests/postman/graias-api.postman_collection.json`):** Automated validation via Newman across all 13 REST routes (`GRA-002` to `GRA-016`, `GRA-019` / `BUG-GRA-002`, and Pix/Wire idempotent replays).
-- **Browser E2E Suite (`tests/e2e/*.spec.ts` — 8 specs, 23 tests):** Automated Chromium validation via Playwright covering `GRA-001` to `GRA-006`, `GRA-009` to `GRA-015`, `GRA-017` (`BUG-GRA-003`), `GRA-019` (`BUG-GRA-002`), `GRA-020` (`StudyHubDrawer`), and `GRA-023`–`GRA-025` (`session-isolation.spec.ts`).
+- **API Contract Suite (`tests/postman/graias-api.postman_collection.json`):** Automated validation via Newman across all `13` REST routes (`GRA-002` to `GRA-016`, `GRA-019` / `BUG-GRA-002`, and Pix/Wire idempotent replays).
+- **Browser E2E Suite (`tests/e2e/*.spec.ts` — `8` specs, `23` tests):** Automated Chromium validation via Playwright covering `GRA-001` to `GRA-006`, `GRA-009` to `GRA-015`, `GRA-017` (`BUG-GRA-003`), `GRA-019` (`BUG-GRA-002`), `GRA-020` (`StudyHubDrawer`), and `GRA-023`–`GRA-025` (`session-isolation.spec.ts`).
 - **Performance & Load Suite (`tests/k6/smoke.js`, `tests/k6/load.js`):** Automated Grafana k6 verification of throughput, idempotent replay under concurrency (`201` vs. `200`), and `p95`/`p99` SLA thresholds across read/write/burst scenarios.
