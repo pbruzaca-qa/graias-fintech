@@ -1,8 +1,10 @@
-# Engineering & QA Study Log — Graias Fintech
+# Graias Fintech — Engineering & QA Study Log
 
-Incremental record of architectural decisions, exploratory bug hunting, and QA automation milestones developed as a portfolio-grade fintech practice environment, sharing the same triage discipline as **Graias Lab**.
+Incremental record of architectural decisions, exploratory bug hunting, and QA automation milestones developed as a portfolio-grade fintech practice environment, sharing the same triage discipline as [**Graias Lab**](https://github.com/pbruzaca-qa/graias-lab).
 
-## Chronological Milestones
+---
+
+## 1. Chronological Milestones
 
 ### Block 0 — Planning & Architectural Scope
 - Intentionally deferred an earlier 2D pixel-art island concept after identifying asset-production bottlenecks; prioritized building a real **testable banking system (SUT)** aligned with the official Graias visual identity.
@@ -31,8 +33,8 @@ Incremental record of architectural decisions, exploratory bug hunting, and QA a
 - Evaluated and removed an experimental coordinate-based "cliff workbench" landing page due to responsive fragility and dilution of direct banking entry.
 - Restored the official banking Landing Page to `/` (keeping the Eye vector favicon in `src/app/icon.svg`), introduced the sticky `QaUtilityBar`, and built `StudyHubDrawer` (`QA // Study Hub`) with 7 modules (`01`–`07`), `localStorage` study checklists (`graias-fintech-study-tracks-v1`), dynamic Chaos reactions in `07 LAB COMMS`, and one-click **Postman Collection (`.json`)** download covering all 13 REST routes.
 
-### Phase C (C1, C2, C3) — Pure-SVG Perseus Constellation, SEO/OG, Vercel & Production Baseline
-- **C1 (Pure Vector Visuals):** Replaced raster backgrounds with pure-SVG Perseus constellations (`ConstellationBackdrop` and `GraiasCardVisual`) following IAU star geometry with subtle broken guide lines.
+### Phase C (C1, C2, C3) — Pure-SVG Perseu Constellation, SEO/OG, Vercel & Production Baseline
+- **C1 (Pure Vector Visuals):** Replaced raster backgrounds with pure-SVG Perseu constellations (`ConstellationBackdrop` and `GraiasCardVisual`) following IAU star geometry with subtle broken guide lines.
 - **C2 (`404`, Technical SEO & Open Graph):** Added custom editorial `404` (`src/app/not-found.tsx`), `sitemap.ts`, `robots.ts` (blocking `/api/`), and `opengraph-image.tsx` (`1200×630` PNG using `export const runtime = "edge"` to bypass Next.js `14.2.18` Windows `ImageResponse` font-path failures).
 - **C3 (Vercel Deployment & Verified Baseline):**
   - Deployed continuously at [`https://graias-fintech.vercel.app`](https://graias-fintech.vercel.app), documenting that `globalThis` memory was ephemeral across serverless cold starts/instances (unlike continuous local `npm run dev` / `npm run start`).
@@ -41,7 +43,7 @@ Incremental record of architectural decisions, exploratory bug hunting, and QA a
 
 ### Post-Phase C — Editorial Footer & Astronomical Precision
 - Added minimalist `SiteFooter` (`© 2026 Graias Lab` · `No single look is enough.` · `GitHub`), loading true italic `Playfair Display` and tuning `silver`/`stone` contrast (> `5.8:1` WCAG AA on `#0A0A0A`).
-- Restored Perseus left-arm stars (`μ Per` and `λ Per`) in `ConstellationBackdrop` and `GraiasCardVisual`.
+- Restored Perseu left-arm stars (`μ Per` and `λ Per`) in `ConstellationBackdrop` and `GraiasCardVisual`.
 
 ### CI/CD Pipeline 1 — Offline Font Fix (`next/font/local`) & Newman API Suite (PR #1)
 - Resolved CI `npm run build` failures from `next/font/google` by self-hosting 4 `.woff2` variable fonts (`Playfair Display` normal/italic, `Inter`, `JetBrains Mono`) in `src/app/fonts/` via `next/font/local` without blindly upgrading Next.js.
@@ -86,12 +88,17 @@ Incremental record of architectural decisions, exploratory bug hunting, and QA a
 - Streamlined `README.md` and `README.pt-BR.md` as executive entrypoints, added `## Trivia & Ecosystem Lore` to `docs/STUDY_LOG.md`, protected the `GRAIAS` header wordmark against browser auto-translation (`translate="no"` / `notranslate`), and positioned the technical `graias_session` notice cleanly above the footer frame (`SiteFooter.tsx`).
 - Re-audited live Vercel production (`/`, Lighthouse `13.5.0`) after `v1.1.2` deployment: **Accessibility `100`** and **Best Practices `100`** on both Desktop (`Performance 88`, `19` requests, `323 KiB`, FCP `0.4 s`, LCP `0.5 s`, CLS `0.002`, TBT `260 ms`) and Mobile (`Performance 69`, `20` requests, `327 KiB`, FCP `1.8 s`, LCP `2.5 s`, CLS `0`, TBT `1,850 ms`), resolving the earlier `95 → 100` accessibility refinement.
 
-## Optional Future Refinements
+---
+
+## 2. Optional Future Refinements
+
 - Upgrade GitHub Actions `@v4` steps / Node 20 runtime when coordinating future workflow maintenance.
 
+---
+
 ## Trivia & Ecosystem Lore
-- **One Shared Eye (Continuity & Independence):** While its sister project [**Graias Lab**](https://github.com/pbruzaca-qa/graias-lab) mirrors the three Graeae's shared tooth through sequential CLI turns, **Graias Fintech** represents the natural expansion of the ecosystem into the shared eye—its visual and interactive layer. Although technically independent, the application intentionally carries the eye in its visual identity: by switching across banking modules, inspecting payloads, or toggling the Chaos Monkey, the user chooses which perspective of the system to look at—or deliberately distort—at any given moment.
-- **The Three Graeae in `07 LAB COMMS`:** Despite being independent applications, **Pênfredo**, **Dino**, and **Ênio** also appear inside the simulated bank within the `07 LAB COMMS` module of the QA Study Hub. Preserving their original roles, they act as contextual laboratory briefings to guide QA exploration: Pênfredo (Product Owner) highlights critical requirements and business rules (such as the `$2.50` Wire transfer fee), Dino (Test Data & Ops) provides seed data pointers and environment reset tips, and Ênio (Simulated Dev) clarifies technical contracts and security boundaries (such as intentional PAN and CVV masking on `GET /api/account`).
-- **"No Single Look Is Enough." (The Footer Motto):** In mythology, a single Graea holding the eye sees only from her own angle, needing to pass it to her sisters to form the complete picture. The central motto in the footer (*"No single look is enough."*) serves as both an invitation and a technical reminder: in quality engineering, a single superficial check or happy-path UI pass is never sufficient—the system demands inspection across multiple layers (business rules, REST contracts, session isolation, concurrency, and load).
-- **Perseus's Focus and the Constellation:** In the myth, Perseus watches the Graeae with undivided attention until he intercepts the eye mid-transfer and uncovers the hidden path. On the platform, the QA engineer adopts that same investigative stance to map real application behavior and separate injected faults from genuine defects (`BUG-GRA-001` through `BUG-GRA-003`). Subtly rendered in the background—and mirrored in the star geometry of the virtual card (**Graias Card**)—is the constellation of Perseus, linking the seed account (`Perseu B.`) to the project's visual identity.
-- **From Pixel-Art Island to Digital Bank:** Before adopting its current monochrome editorial aesthetic, the initial concept of the project was sketched as a 2D pixel-art interactive island (alongside a later coordinate-based interface experiment, the Cliff Workbench). Both were discarded to prioritize a realistic banking SUT where complexity lives in integer-cent financial rules and real testability.
+
+- **One Shared Eye (The Second Half of the Ecosystem):** Where Phase 1 ([**Graias Lab**](https://github.com/pbruzaca-qa/graias-lab)) embodies the three Graeae's **shared tooth** through sequential CLI turns, **Graias Fintech** materializes the ecosystem's **shared eye**—its visual, interactive, and multi-perspective SUT layer. Although independent in runtime and deployment, the eye remains its central emblem: switching banking modules, inspecting JSON payloads, or toggling the Chaos Monkey lets the QA engineer shift—or deliberately distort—how the system is observed at any moment.
+- **The Three Graeae in `07 LAB COMMS`:** Carrying the ecosystem bond forward, **Pênfredo**, **Dino**, and **Ênio** reappear inside the `07 LAB COMMS` module of the QA Study Hub as contextual briefings: **Pênfredo** (Product Owner) highlights critical business rules (such as the `$2.50` Wire fee), **Dino** (Test Data & Ops) provides seed pointers and environment reset cues, and **Ênio** (Simulated Dev) clarifies API contracts and security boundaries (such as intentional PAN/CVV masking on `GET /api/account`).
+- **"No Single Look Is Enough." (The Footer Motto):** A single Graea holding the eye sees from only one angle; complete truth requires passing it across all sisters. The motto in the footer (*"No single look is enough."*) serves as both a mythological echo and an engineering rule: a single happy-path UI pass is never enough without inspecting business rules, REST contracts, session isolation, concurrency, and load.
+- **The Constellation of Perseu & Discarded Prototypes:** In Greek mythology, Perseu watches the Graeae until he intercepts the eye mid-handoff; in the SUT, the QA engineer similarly inspects requests and responses to separate Chaos injections from genuine defects (`BUG-GRA-001`–`BUG-GRA-003`). The background SVG renders the **Perseu constellation** (mirrored on the virtual **Graias Card**) alongside the fictional seed holder (`Perseu B.`). Earlier visual detours—a 2D pixel-art interactive island and the coordinate-based Cliff Workbench—were discarded in favor of integer-cent financial precision and testability, closing the Graias chapter before the mythological journey continues onward toward [**Hesperis Grid**](https://github.com/pbruzaca-qa/hesperis-grid).
