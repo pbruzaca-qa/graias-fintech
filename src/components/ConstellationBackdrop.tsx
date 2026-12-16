@@ -108,7 +108,7 @@ export function ConstellationBackdrop() {
           <circle cx="1215" cy="212" r="1.75" fill="#D8D4CC" opacity="0.56" />
         </g>
 
-        {/* Primary Perseus stars with whisper-thin, broken/fading guide lines */}
+        {/* Primary Perseu stars with whisper-thin, broken/fading guide lines */}
         <g>
           <path
             d="M756 142L714 210"
