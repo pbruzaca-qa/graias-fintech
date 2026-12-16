@@ -229,7 +229,7 @@ export default function OpenGraphImage() {
               position: "relative",
             }}
           >
-            {/* Card Perseus primary stars + scattered stars */}
+            {/* Card Perseu primary stars + scattered stars */}
             <svg
               width="210"
               height="180"

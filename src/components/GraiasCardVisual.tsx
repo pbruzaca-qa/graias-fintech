@@ -32,7 +32,7 @@ const CARD_FIELD_STARS: Array<{
   { cx: 188, cy: 108, r: 0.7, fill: "#8E8B85", opacity: 0.38 },
   { cx: 204, cy: 148, r: 0.8, fill: "#D8D4CC", opacity: 0.44 },
 
-  // Right field around the Perseus constellation
+  // Right field around the Perseu constellation
   { cx: 238, cy: 38, r: 0.75, fill: "#A6A29A", opacity: 0.42 },
   { cx: 256, cy: 124, r: 0.7, fill: "#8E8B85", opacity: 0.4 },
   { cx: 236, cy: 186, r: 0.8, fill: "#A6A29A", opacity: 0.44 },
@@ -124,7 +124,7 @@ export function GraiasCardVisual({
           ))}
         </svg>
 
-        {/* Perseus Constellation highlight with ultra-thin broken guide lines */}
+        {/* Perseu Constellation highlight with ultra-thin broken guide lines */}
         <svg
           viewBox="0 0 220 180"
           fill="none"
