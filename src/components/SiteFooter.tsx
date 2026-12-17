@@ -19,7 +19,7 @@ export function SiteFooter() {
         <div className="mx-auto max-w-[1360px] px-4 py-4 sm:px-8">
           <div className="grid grid-cols-1 items-center gap-2.5 text-center lg:grid-cols-3 lg:gap-6">
             <p className="font-mono text-[11px] tracking-[0.04em] text-silver lg:text-left">
-              <span>© 2026 Graias Fintech · All rights reserved</span>
+              <span>© 2026 Graias Fintech · All Rights Reserved</span>
             </p>
 
             <p className="font-serif text-[11px] italic tracking-[0.01em] text-stone lg:text-center">
