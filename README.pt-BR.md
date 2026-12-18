@@ -14,6 +14,15 @@ Banco digital simulado *full-stack* construído com **Next.js 14 (App Router)**,
 
 ---
 
+<details>
+  <summary>Prévia — Trailer de 30s (em inglês)</summary>
+  
+https://github.com/user-attachments/assets/60fb4510-af75-4727-9c87-3b1427cc3891
+
+</details>
+
+---
+
 ## Ecossistema de Portfólio (Graias Lab ↔ Graias Fintech)
 
 1. **Fase 1 — [`graias-lab`](https://github.com/pbruzaca-qa/graias-lab):** Orquestrador CLI multiagente de QA, Test Oracles em JS, injeção Shift-Left e telemetria no Looker Studio.
